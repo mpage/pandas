@@ -7070,7 +7070,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7301,7 +7301,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7441,7 +7441,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7526,7 +7526,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7889,7 +7889,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
 
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -8473,7 +8473,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
 
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -10082,7 +10082,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -10146,7 +10146,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
         inplace = validate_bool_kwarg(inplace, "inplace")
         if inplace:
             if not PYPY:
-                if sys.getrefcount(self) <= REF_COUNT:
+                if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,

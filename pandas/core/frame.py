@@ -4297,7 +4297,7 @@ class DataFrame(NDFrame, OpsMixin):
         # Values for 'a' and 'b' are completely ignored!
         """
         if not PYPY:
-            if sys.getrefcount(self) <= 3:
+            if sys.getrefcount(self) <= REF_COUNT and not sys._is_local_in_caller_frame(self):
                 warnings.warn(
                     _chained_assignment_msg, ChainedAssignmentError, stacklevel=2
                 )
@@ -9205,7 +9205,7 @@ class DataFrame(NDFrame, OpsMixin):
         2  3    6.0
         """
         if not PYPY:
-            if sys.getrefcount(self) <= REF_COUNT:
+            if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                 warnings.warn(
                     _chained_assignment_method_msg,
                     ChainedAssignmentError,

@@ -1060,7 +1060,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
 
     def __setitem__(self, key, value) -> None:
         if not PYPY:
-            if sys.getrefcount(self) <= 3:
+            if sys.getrefcount(self) <= REF_COUNT and not sys._is_local_in_caller_frame(self):
                 warnings.warn(
                     _chained_assignment_msg, ChainedAssignmentError, stacklevel=2
                 )
@@ -3339,7 +3339,7 @@ class Series(base.IndexOpsMixin, NDFrame):  # type: ignore[misc]
         dtype: int64
         """
         if not PYPY:
-            if sys.getrefcount(self) <= REF_COUNT:
+            if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
                 warnings.warn(
                     _chained_assignment_method_msg,
                     ChainedAssignmentError,
