@@ -7092,7 +7092,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7341,7 +7341,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7483,7 +7483,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7570,7 +7570,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -7935,7 +7935,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -8521,7 +8521,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -10166,7 +10166,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,
@@ -10232,7 +10232,7 @@ class NDFrame(PandasObject, indexing.IndexingMixin):
             if not PYPY:
                 if sys.getrefcount(
                     self
-                ) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+                ) < REF_COUNT and not lib.is_local_in_caller_frame(self):
                     warnings.warn(
                         _chained_assignment_method_msg,
                         ChainedAssignmentError,

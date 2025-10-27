@@ -52,7 +52,6 @@ from pandas._libs.lib import is_range_indexer
 from pandas.compat import PYPY
 from pandas.compat._constants import (
     REF_COUNT,
-    WARNING_CHECK_DISABLED,
 )
 from pandas.compat._optional import import_optional_dependency
 from pandas.compat.numpy import function as nv
@@ -4395,7 +4394,9 @@ class DataFrame(NDFrame, OpsMixin):
         # Values for 'a' and 'b' are completely ignored!
         """
         if not PYPY:
-            if sys.getrefcount(self) <= REF_COUNT and not sys._is_local_in_caller_frame(self):
+            if sys.getrefcount(self) <= REF_COUNT and not lib.is_local_in_caller_frame(
+                self
+            ):
                 warnings.warn(
                     _chained_assignment_msg, ChainedAssignmentError, stacklevel=2
                 )
@@ -9348,7 +9349,9 @@ class DataFrame(NDFrame, OpsMixin):
         2  3    6.0
         """
         if not PYPY:
-            if sys.getrefcount(self) < REF_COUNT and not sys._is_local_in_caller_frame(self):
+            if sys.getrefcount(self) < REF_COUNT and not lib.is_local_in_caller_frame(
+                self
+            ):
                 warnings.warn(
                     _chained_assignment_method_msg,
                     ChainedAssignmentError,
